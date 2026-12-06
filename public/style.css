@@ -1,0 +1,46 @@
+/* GridZero's palette: paper keys on a matte table. */
+:root {
+  color-scheme: light dark;
+  --paper: #faf9f5; --surface: #f0efea; --ink: #252c30; --muted: #687476;
+  --strong-line: #6e7c78; --accent: #315e91;
+  --table: color-mix(in srgb, var(--ink) 84%, var(--accent));
+  --on-table: var(--paper);
+  --rail-ink: color-mix(in srgb, var(--on-table) 82%, var(--table));
+  --key-edge: color-mix(in srgb, var(--strong-line) 70%, var(--table));
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--table);
+  color: var(--on-table);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151a1b; --surface: #21282a; --ink: #f0f0e9; --muted: #a2adb0;
+    --strong-line: #99a3a0; --accent: #91b7e8;
+    --table: color-mix(in srgb, var(--paper) 88%, var(--accent));
+    --on-table: var(--ink);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  width: min(100% - 48px, 440px); min-height: 100dvh; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: calc(32px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+}
+h1 { margin: 0 0 24px; font-size: 34px; font-weight: 750; letter-spacing: -.05em; line-height: 1; }
+p { margin: 0; font-size: 16px; line-height: 1.5; }
+main > p { margin-bottom: 40px; color: var(--rail-ink); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+li p { margin-top: 10px; font-size: 14px; color: var(--rail-ink); }
+li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; padding: 0 16px;
+  border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 6px;
+  background: var(--surface); color: var(--ink); text-decoration: none; font-size: 17px;
+}
+li a:active { border-bottom-width: 1px; }
+li a b { font-weight: 600; }
+li a span { font-size: 14px; color: var(--muted); }
+a:focus-visible { outline: 2px solid var(--on-table); outline-offset: 3px; }
+footer { margin-top: 48px; font-size: 14px; }
+footer a { color: var(--rail-ink); text-underline-offset: 4px; }
