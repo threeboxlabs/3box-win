@@ -22,6 +22,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
+/* Phones never pan sideways or double-tap zoom; pinch zoom still works. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+html, body { overflow-x: clip; }
 main {
   width: min(100% - 48px, 440px); min-height: 100dvh; margin: 0 auto;
   display: flex; flex-direction: column; justify-content: center;

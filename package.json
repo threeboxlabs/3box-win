@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "cf deploy ./public"
+    "test:fit": "playwright test",
+    "deploy": "npm run test:fit && cf deploy ./public"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.0",
     "cf": "1.0.0-rc.7"
   }
 }
